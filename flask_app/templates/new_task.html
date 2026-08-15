@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nueva Tarea</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Nueva Tarea</h1>
+    <p class="topnav">
+        <a href="/dashboard">Inicio</a>
+        <a href="/logout">Cerrar Sesión</a>
+    </p>
+    {% for msg in get_flashed_messages(category_filter=['task']) %}
+        <p class="error">{{ msg }}</p>
+    {% endfor %}
+    <form class="task-form" action="/nueva" method="POST">
+        <div class="form-row">
+            <label>Tarea:</label>
+            <input type="text" name="title">
+        </div>
+        <div class="form-row">
+            <label>Fecha Entrega:</label>
+            <input type="date" name="due_date">
+        </div>
+        <div class="form-block">
+            <label>Descripción:</label>
+            <textarea name="description" rows="5"></textarea>
+        </div>
+        <button type="submit">Guardar</button>
+    </form>
+</body>
+</html>

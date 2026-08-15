@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OrganiTask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="columns">
+        <div class="col">
+            <h1>Registro</h1>
+            {% for msg in get_flashed_messages(category_filter=['register']) %}
+                <p class="error">{{ msg }}</p>
+            {% endfor %}
+            <form action="/register" method="POST">
+                <label>Nombre</label>
+                <input type="text" name="first_name"><br>
+                <label>Apellido</label>
+                <input type="text" name="last_name"><br>
+                <label>E-mail</label>
+                <input type="email" name="email"><br>
+                <label>Contraseña</label>
+                <input type="password" name="password"><br>
+                <label>Conf. Contraseña</label>
+                <input type="password" name="confirm_password"><br>
+                <button type="submit">Registrar</button>
+            </form>
+        </div>
+        <div class="col">
+            <h1>Inicio de Sesión</h1>
+            {% for msg in get_flashed_messages(category_filter=['login']) %}
+                <p class="error">{{ msg }}</p>
+            {% endfor %}
+            <form action="/login" method="POST">
+                <label>E-mail</label>
+                <input type="email" name="email"><br>
+                <label>Contraseña</label>
+                <input type="password" name="password"><br>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

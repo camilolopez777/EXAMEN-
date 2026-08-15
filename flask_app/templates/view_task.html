@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ver Tarea</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <p class="links-right">
+        <a href="/dashboard">Inicio</a>
+        <a href="/logout">Cerrar Sesión</a>
+    </p>
+    <h1>{{ task.title }}</h1>
+
+    <div class="detail-row">
+        <span class="detail-label">Fecha Entrega:</span>{{ task.due_date }}
+    </div>
+    <div class="detail-row">
+        <span class="detail-label">Descripción:</span>{{ task.description }}
+    </div>
+
+    {% if task.completed_at %}
+        <div class="completed-box-detail">Fecha Completada: {{ task.completed_at }}</div>
+    {% endif %}
+</body>
+</html>

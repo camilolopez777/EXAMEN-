@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <p class="topnav">
+        Bienvenid@ {{ user.first_name }}
+        <a href="/nueva">Nueva Tarea</a>
+        <a href="/logout">Cerrar Sesión</a>
+    </p>
+    <h1>Tareas</h1>
+
+    <div class="task-grid">
+        {% for task in tasks %}
+            <div class="task-card">
+                <a class="task-title" href="/ver/{{ task.id }}">{{ task.title }}</a>
+                <p>{{ task.due_date }}</p>
+                <a href="/editar/{{ task.id }}"><button type="button">Editar</button></a>
+                <form action="/borrar/{{ task.id }}" method="POST" style="display:inline">
+                    <button type="submit">Borrar</button>
+                </form>
+                <form action="/completar/{{ task.id }}" method="POST" style="display:inline">
+                    <button type="submit" class="badge-completed">Completada</button>
+                </form>
+            </div>
+        {% endfor %}
+    </div>
+
+    <h2>Tareas Completadas</h2>
+    <div class="completed-box">
+        {% for task in completed %}
+            <div class="completed-item">
+                <p>{{ task.title }}</p>
+                <p>{{ task.due_date }}</p>
+                <a href="/ver/{{ task.id }}"><button type="button">Ver</button></a>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
